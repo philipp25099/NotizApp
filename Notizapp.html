@@ -5,12 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Notiz-App</title>
     <link rel="stylesheet" href="notizapp.css" />
-
-    <style>
-         </style>
   </head>
-  <body>
-    <div class="notes-app">
+   <body>
+    <div class="notes-app" id="notes-app">
       <div class="notizbar">
         <button type="button" id="btn-create" class="createNotiz">
           <svg
@@ -35,6 +32,27 @@
 
       <div class="main">
         <div class="header-bar">
+          <button
+            type="button"
+            id="btn-back"
+            class="backBtn"
+            aria-label="Zur Notizliste"
+          >
+            <svg
+              xmlns="http://w3.org"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke-width="2"
+              stroke="currentColor"
+              class="size-6"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M15.75 19.5 8.25 12l7.5-7.5"
+              />
+            </svg>
+          </button>
           <input
             id="note-title"
             class="TitleNotiz"
@@ -90,6 +108,7 @@
     <script>
       const STORAGE_KEY = "meine_notiz";
 
+      const notesApp = document.getElementById("notes-app");
       const notesListEl = document.getElementById("notes-list");
       const titleInput = document.getElementById("note-title");
       const contentInput = document.getElementById("note-content");
@@ -97,6 +116,7 @@
       const btnSave = document.getElementById("btn-save");
       const saveLabel = document.getElementById("save-label");
       const btnDelete = document.getElementById("btn-delete");
+      const btnBack = document.getElementById("btn-back");
 
       let notes = [];
       try {
@@ -146,7 +166,7 @@
         });
       }
 
-      function selectNote(id) {
+      function selectNote(id, openEditor = true) {
         const note = notes.find((n) => n.id === id);
         if (!note) return;
 
@@ -154,6 +174,11 @@
         titleInput.value = note.title;
         contentInput.value = note.content;
         renderSidebar();
+        if (openEditor) {
+          notesApp.classList.add("is-editor");
+        } else {
+          notesApp.classList.remove("is-editor");
+        }
       }
 
       function createNewNote() {
@@ -221,17 +246,21 @@
           titleInput.value = "";
           contentInput.value = "";
           renderSidebar();
+          notesApp.classList.remove("is-editor");
         }
       }
       btnCreate.addEventListener("click", createNewNote);
       btnSave.addEventListener("click", () => saveActiveNote(true));
       btnDelete.addEventListener("click", deleteActiveNote);
+      btnBack.addEventListener("click", () => {
+        notesApp.classList.remove("is-editor");
+      });
       // Auto-Save beim Tippen
       titleInput.addEventListener("input", () => saveActiveNote(false));
       contentInput.addEventListener("input", () => saveActiveNote(false));
       // Startzustand laden
       if (notes.length > 0) {
-        selectNote(notes[0].id);
+        selectNote(notes[0].id, false);
       }
     </script>
   </body>
