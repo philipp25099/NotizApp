@@ -1,4 +1,4 @@
- :root {
+      :root {
         /* Oberflächen & Hintergründe */
         --color-surface: #ffffff;
         --color-surface-subtle: #f9fafb;
@@ -199,4 +199,150 @@
       .time {
         font-size: 11px;
         color: var(--color-text-muted);
+      }
+
+      .backBtn {
+        display: none;
+      }
+
+      @media (max-width: 768px) {
+        html,
+        body {
+          height: 100%;
+          overflow: hidden;
+        }
+
+        .notes-app {
+          position: relative;
+          width: 100%;
+          height: 100vh;
+          height: 100dvh;
+          overflow: hidden;
+        }
+
+        .notizbar,
+        .main {
+          position: absolute;
+          inset: 0;
+          width: 100%;
+          height: 100%;
+          transition: transform 0.22s ease;
+        }
+
+        .notizbar {
+          z-index: 2;
+          padding:
+            max(16px, env(safe-area-inset-top)) 12px
+            max(12px, env(safe-area-inset-bottom));
+          border-right: none;
+          transform: translateX(0);
+        }
+
+        .main {
+          z-index: 1;
+          transform: translateX(100%);
+        }
+
+        .notes-app.is-editor .notizbar {
+          transform: translateX(-100%);
+        }
+
+        .notes-app.is-editor .main {
+          z-index: 3;
+          transform: translateX(0);
+        }
+
+        .createNotiz {
+          min-height: 48px;
+          margin-bottom: 14px;
+        }
+
+        #notes-list {
+          gap: 8px;
+        }
+
+        .Newnotiz {
+          min-height: 76px;
+          padding: 13px 14px;
+        }
+
+        .header-bar {
+          min-height: 60px;
+          gap: 6px;
+          padding:
+            max(8px, env(safe-area-inset-top)) 8px 8px;
+        }
+
+        .backBtn {
+          display: flex;
+          width: 44px;
+          height: 44px;
+          align-items: center;
+          justify-content: center;
+          flex-shrink: 0;
+          padding: 0;
+          cursor: pointer;
+          color: var(--color-text);
+          border: none;
+          border-radius: 8px;
+          background: transparent;
+        }
+
+        .backBtn:active,
+        .actionBtn:active {
+          background-color: var(--color-surface-hover);
+        }
+
+        .TitleNotiz {
+          font-size: 1.25rem;
+          min-height: 44px;
+        }
+
+        .actionBtn {
+          width: 44px;
+          height: 44px;
+          justify-content: center;
+          padding: 0;
+        }
+
+        #save-label {
+          display: none;
+        }
+
+        .noteContent {
+          height: auto;
+          min-height: 0;
+          font-size: 16px;
+          line-height: 1.55;
+          padding:
+            16px 16px
+            max(16px, env(safe-area-inset-bottom));
+          -webkit-overflow-scrolling: touch;
+        }
+      }
+
+      @media (max-width: 380px) {
+        .header-bar {
+          gap: 4px;
+          padding-inline: 6px;
+        }
+
+        .backBtn,
+        .actionBtn {
+          width: 40px;
+          height: 44px;
+        }
+
+        .TitleNotiz {
+          font-size: 1.1rem;
+        }
+      }
+
+      @media (hover: none) {
+        .createNotiz,
+        .actionBtn,
+        .Newnotiz,
+        .backBtn {
+          -webkit-tap-highlight-color: transparent;
+        }
       }
