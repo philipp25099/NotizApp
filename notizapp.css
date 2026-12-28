@@ -1,28 +1,25 @@
- :root {
-        /* Oberflächen & Hintergründe */
-        --color-surface: #ffffff;
-        --color-surface-subtle: #f9fafb;
-        --color-surface-hover: #f8fafc;
-        --color-surface-muted: #1fca3b70;
-        --color-surface-active: #eff6ff;
+:root {
+        --surface-background-color: #ffffff;
+        --sidebar-background-color: #f9fafb;
+        --surface-hover-background-color: #f8fafc;
 
-        /* Primärfarbe (Blau) */
-        --color-primary: #2563eb;
-        --color-primary-hover: #1d4ed8;
-        --color-primary-border: #93c5fd;
+        --selected-note-background-color: #eff6ff;
 
-        /* Textfarben */
-        --color-text: #1f2937;
-        --color-text-secondary: #4b5563;
-        --color-text-muted: #9ca3af;
+        --primary-accent-color: #2563eb;
+        --create-note-button-hover-background-color: #1d4ed8;
+        --note-card-hover-border-color: #93c5fd;
 
-        /* Rahmenlinien */
-        --color-border: #d1d5db;
-        --color-border-light: #e5e7eb;
+        --app-text-color: #1f2937;
+        --note-preview-text-color: #4b5563;
+        --note-timestamp-text-color: #9ca3af;
 
-        /* Löschen-Status (Rot) */
-        --color-danger-bg: #fee2e2;
-        --color-danger-border: #fca5a5;
+        --control-border-color: #d1d5db;
+        --content-border-color: #e5e7eb;
+
+        --action-button-hover-background-color: #1fca3b70;
+
+        --delete-button-hover-background-color: #fee2e2;
+        --delete-button-hover-border-color: #fca5a5;
       }
 
       * {
@@ -31,22 +28,26 @@
       }
 
       .notes-app {
+        width: 100%;
         display: flex;
         overflow: hidden;
         font-family:
           system-ui,
           -apple-system,
           sans-serif;
-        color: var(--color-text);
+        color: var(--app-text-color);
+        height: 100vh;
+        height: 100dvh;
       }
 
       .notizbar {
         width: 300px;
         flex-shrink: 0;
         height: 100vh;
+        height: 100dvh;
         padding: 20px 14px;
-        border-right: 1px solid var(--color-border);
-        background-color: var(--color-surface-subtle);
+        border-right: 1px solid var(--control-border-color);
+        background-color: var(--sidebar-background-color);
         overflow-y: auto;
       }
 
@@ -56,7 +57,8 @@
         flex: 1;
         min-width: 0;
         height: 100vh;
-        background-color: var(--color-surface);
+        height: 100dvh;
+        background-color: var(--surface-background-color);
       }
 
       .header-bar {
@@ -65,10 +67,10 @@
         gap: 10px;
         width: 100%;
         padding: 12px 20px;
-        border-bottom: 1px solid var(--color-border-light);
+        border-bottom: 1px solid var(--content-border-color);
       }
 
-      .TitleNotiz {
+      .title-input {
         font-size: 1.5rem;
         font-weight: 700;
         flex: 1;
@@ -80,7 +82,7 @@
         background-color: transparent;
       }
 
-      .noteContent {
+      .note-content {
         flex: 1;
         width: 100%;
         font-family: inherit;
@@ -94,13 +96,15 @@
         background-color: transparent;
       }
 
-      .size-6 {
+      .create-note-button svg,
+      .back-button svg,
+      .action-button svg {
         width: 20px;
         height: 20px;
         flex-shrink: 0;
       }
 
-      .createNotiz {
+      .create-note-button {
         display: flex;
         align-items: center;
         justify-content: center;
@@ -111,18 +115,18 @@
         margin-bottom: 18px;
         font-size: 16px;
         font-weight: 600;
-        background-color: var(--color-primary);
-        color: var(--color-surface);
+        background-color: var(--primary-accent-color);
+        color: var(--surface-background-color);
         border: none;
         border-radius: 10px;
         transition: background-color 0.15s;
       }
 
-      .createNotiz:hover {
-        background-color: var(--color-primary-hover);
+      .create-note-button:hover {
+        background-color: var(--create-note-button-hover-background-color);
       }
 
-      .actionBtn {
+      .action-button {
         display: flex;
         align-items: center;
         gap: 6px;
@@ -131,24 +135,24 @@
         font-size: 15px;
         font-weight: 500;
         flex-shrink: 0;
-        color: var(--color-text);
-        border: 1px solid var(--color-border);
+        color: var(--app-text-color);
+        border: 1px solid var(--control-border-color);
         border-radius: 8px;
-        background-color: var(--color-surface);
+        background-color: var(--surface-background-color);
         transition:
           background-color 0.15s,
           border-color 0.15s,
           color 0.15s;
       }
 
-      .actionBtn:hover {
-        background-color: var(--color-surface-muted);
-        border-color: var(--color-surface-muted);
+      .action-button:hover {
+        background-color: var(--action-button-hover-background-color);
+        border-color: var(--action-button-hover-background-color);
       }
 
-      .actionBtn--delete:hover {
-        background-color: var(--color-danger-bg);
-        border-color: var(--color-danger-border);
+      .delete-button:hover {
+        background-color: var(--delete-button-hover-background-color);
+        border-color: var(--delete-button-hover-border-color);
       }
 
       #notes-list {
@@ -157,10 +161,10 @@
         gap: 10px;
       }
 
-      .Newnotiz {
+      .note-card {
         padding: 12px 14px;
-        background-color: var(--color-surface);
-        border: 1px solid var(--color-border-light);
+        background-color: var(--surface-background-color);
+        border: 1px solid var(--content-border-color);
         border-radius: 10px;
         cursor: pointer;
         transition:
@@ -168,17 +172,17 @@
           background-color 0.15s;
       }
 
-      .Newnotiz:hover {
-        border-color: var(--color-primary-border);
-        background-color: var(--color-surface-hover);
+      .note-card:hover {
+        border-color: var(--note-card-hover-border-color);
+        background-color: var(--surface-hover-background-color);
       }
 
-      .Newnotiz.active {
-        border-color: var(--color-primary);
-        background-color: var(--color-surface-active);
+      .note-card.active {
+        border-color: var(--primary-accent-color);
+        background-color: var(--selected-note-background-color);
       }
 
-      .notizTitle {
+      .note-card-title {
         font-weight: 700;
         font-size: 15px;
         margin-bottom: 4px;
@@ -187,26 +191,25 @@
         text-overflow: ellipsis;
       }
 
-      .content {
+      .note-card-content {
         font-size: 13px;
-        color: var(--color-text-secondary);
+        color: var(--note-preview-text-color);
         margin-bottom: 8px;
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
       }
 
-      .time {
+      .note-card-time {
         font-size: 11px;
-        color: var(--color-text-muted);
+        color: var(--note-timestamp-text-color);
       }
 
-      .backBtn {
+      .back-button {
         display: none;
       }
 
       @media (max-width: 768px) {
-        html,
         body {
           height: 100%;
           overflow: hidden;
@@ -226,13 +229,13 @@
           inset: 0;
           width: 100%;
           height: 100%;
+          height: 100dvh;
           transition: transform 0.22s ease;
         }
 
         .notizbar {
           z-index: 2;
-          padding:
-            max(16px, env(safe-area-inset-top)) 12px
+          padding: max(16px, env(safe-area-inset-top)) 12px
             max(12px, env(safe-area-inset-bottom));
           border-right: none;
           transform: translateX(0);
@@ -252,7 +255,7 @@
           transform: translateX(0);
         }
 
-        .createNotiz {
+        .create-note-button {
           min-height: 48px;
           margin-bottom: 14px;
         }
@@ -261,7 +264,7 @@
           gap: 8px;
         }
 
-        .Newnotiz {
+        .note-card {
           min-height: 76px;
           padding: 13px 14px;
         }
@@ -269,11 +272,10 @@
         .header-bar {
           min-height: 60px;
           gap: 6px;
-          padding:
-            max(8px, env(safe-area-inset-top)) 8px 8px;
+          padding: max(8px, env(safe-area-inset-top)) 8px 8px;
         }
 
-        .backBtn {
+        .back-button {
           display: flex;
           width: 44px;
           height: 44px;
@@ -282,23 +284,23 @@
           flex-shrink: 0;
           padding: 0;
           cursor: pointer;
-          color: var(--color-text);
+          color: var(--app-text-color);
           border: none;
           border-radius: 8px;
           background: transparent;
         }
 
-        .backBtn:active,
-        .actionBtn:active {
-          background-color: var(--color-surface-hover);
+        .back-button:active,
+        .action-button:active {
+          background-color: var(--surface-hover-background-color);
         }
 
-        .TitleNotiz {
+        .title-input {
           font-size: 1.25rem;
           min-height: 44px;
         }
 
-        .actionBtn {
+        .action-button {
           width: 44px;
           height: 44px;
           justify-content: center;
@@ -309,15 +311,11 @@
           display: none;
         }
 
-        .noteContent {
-          height: auto;
+        .note-content {
           min-height: 0;
           font-size: 16px;
           line-height: 1.55;
-          padding:
-            16px 16px
-            max(16px, env(safe-area-inset-bottom));
-          -webkit-overflow-scrolling: touch;
+          padding: 16px 16px max(16px, env(safe-area-inset-bottom));
         }
       }
 
@@ -327,22 +325,22 @@
           padding-inline: 6px;
         }
 
-        .backBtn,
-        .actionBtn {
+        .back-button,
+        .action-button {
           width: 40px;
           height: 44px;
         }
 
-        .TitleNotiz {
+        .title-input {
           font-size: 1.1rem;
         }
       }
 
       @media (hover: none) {
-        .createNotiz,
-        .actionBtn,
-        .Newnotiz,
-        .backBtn {
+        .create-note-button,
+        .action-button,
+        .note-card,
+        .back-button {
           -webkit-tap-highlight-color: transparent;
         }
       }
