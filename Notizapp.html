@@ -13,14 +13,13 @@
   <body>
     <div class="notes-app" id="notes-app">
       <div class="notizbar">
-        <button type="button" id="btn-create" class="createNotiz">
+        <button type="button" id="btn-create" class="create-note-button">
           <svg
-            xmlns="http://w3.org"
+            xmlns="http://www.w3.org/2000/svg"
             fill="none"
             viewBox="0 0 24 24"
             stroke-width="1.5"
             stroke="currentColor"
-            class="size-6"
           >
             <path
               stroke-linecap="round"
@@ -39,16 +38,15 @@
           <button
             type="button"
             id="btn-back"
-            class="backBtn"
+            class="back-button"
             aria-label="Zur Notizliste"
           >
             <svg
-              xmlns="http://w3.org"
+              xmlns="http://www.w3.org/2000/svg"
               fill="none"
               viewBox="0 0 24 24"
               stroke-width="2"
               stroke="currentColor"
-              class="size-6"
             >
               <path
                 stroke-linecap="round"
@@ -59,22 +57,22 @@
           </button>
           <input
             id="note-title"
-            class="TitleNotiz"
+            class="title-input"
             type="text"
             placeholder="Überschrift..."
           />
           <button
             type="button"
             id="btn-delete"
-            class="actionBtn actionBtn--delete"
+            class="action-button delete-button"
+            aria-label="Notiz löschen"
           >
             <svg
-              xmlns="http://w3.org"
+              xmlns="http://www.w3.org/2000/svg"
               fill="none"
               viewBox="0 0 24 24"
               stroke-width="1.5"
               stroke="currentColor"
-              class="size-6"
             >
               <path
                 stroke-linecap="round"
@@ -83,14 +81,18 @@
               />
             </svg>
           </button>
-          <button type="button" id="btn-save" class="actionBtn">
+          <button
+            type="button"
+            id="btn-save"
+            class="action-button save-button"
+            aria-label="Notiz speichern"
+          >
             <svg
-              xmlns="http://w3.org"
+              xmlns="http://www.w3.org/2000/svg"
               fill="none"
               viewBox="0 0 24 24"
               stroke-width="1.5"
               stroke="currentColor"
-              class="size-6"
             >
               <path
                 stroke-linecap="round"
@@ -104,7 +106,7 @@
 
         <textarea
           id="note-content"
-          class="noteContent"
+          class="note-content"
           placeholder="Bring deine Gedanken zu Text..."
         ></textarea>
       </div>
