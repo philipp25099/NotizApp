@@ -51,7 +51,7 @@
   color: #ffffff;
   text-shadow: none;
   text-decoration: line-through;
-  text-decoration-color: rgba(255, 255, 255, 0.85); /* Farbe der Linie */
+  text-decoration-color: rgba(255, 255, 255, 0.6); /* Farbe der Linie */
   text-decoration-thickness: 2px; /* Dicke der Linie */
 }
 
