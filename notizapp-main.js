@@ -42,7 +42,7 @@ function renderSidebar() {
 
     const titleEl = document.createElement("div");
     titleEl.className = "note-card-title";
-    titleEl.textContent = note.title || "Unbenannte Notiz";
+    titleEl.textContent = note.title || "Neue Notiz";
 
     const contentEl = document.createElement("div");
     contentEl.className = "note-card-content";
