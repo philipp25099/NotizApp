@@ -10,7 +10,7 @@ const saveStatusLabel = document.getElementById("save-label");
 const deleteNoteButton = document.getElementById("btn-delete");
 const backButton = document.getElementById("btn-back");
 
-let notes = []
+let notes = [];
 try {
   notes = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
 } catch {
