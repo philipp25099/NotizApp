@@ -10,6 +10,15 @@ const saveStatusLabel = document.getElementById("save-label");
 const deleteNoteButton = document.getElementById("btn-delete");
 const backButton = document.getElementById("btn-back");
 
+createNoteButton.addEventListener("click", createNewNote);
+saveNoteButton.addEventListener("click", () => saveActiveNote(true));
+deleteNoteButton.addEventListener("click", deleteActiveNote);
+backButton.addEventListener("click", () => {
+  notesAppContainer.classList.remove("is-editor");
+});
+noteTitleInput.addEventListener("input", () => saveActiveNote(false));
+noteContentInput.addEventListener("input", () => saveActiveNote(false));
+
 let notes = [];
 try {
   notes = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
@@ -141,14 +150,7 @@ function deleteActiveNote() {
     notesAppContainer.classList.remove("is-editor");
   }
 }
-createNoteButton.addEventListener("click", createNewNote);
-saveNoteButton.addEventListener("click", () => saveActiveNote(true));
-deleteNoteButton.addEventListener("click", deleteActiveNote);
-backButton.addEventListener("click", () => {
-  notesAppContainer.classList.remove("is-editor");
-});
-noteTitleInput.addEventListener("input", () => saveActiveNote(false));
-noteContentInput.addEventListener("input", () => saveActiveNote(false));
+
 if (notes.length > 0) {
   selectNote(notes[0].id, false);
 }
