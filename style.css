@@ -1,10 +1,10 @@
 :root {
   --surface-background-color: #ffffff;
-  --sidebar-background-color: #f9fafb;
+
+  /* note bar*/
   --surface-hover-background-color: #f8fafc;
-
+  --sidebar-background-color: #f9fafb;
   --selected-note-background-color: #eff6ff;
-
   --primary-accent-color: #2563eb;
   --create-note-button-hover-background-color: #1d4ed8;
   --note-card-hover-border-color: #93c5fd;
@@ -13,9 +13,11 @@
   --note-preview-text-color: #4b5563;
   --note-timestamp-text-color: #9ca3af;
 
+  /* ---- */
   --control-border-color: #d1d5db;
   --content-border-color: #e5e7eb;
 
+  /* ---- */
   --action-button-hover-background-color: #1fca3b70;
 
   --delete-button-hover-background-color: #fee2e2;
@@ -36,7 +38,7 @@
     -apple-system,
     sans-serif;
   color: var(--app-text-color);
-  height: 100vh;
+  height: 100vh; /* für evt alte browser*/
   height: 100dvh;
 }
 
@@ -51,8 +53,8 @@
   color: #ffffff;
   text-shadow: none;
   text-decoration: line-through;
-  text-decoration-color: rgba(255, 255, 255, 0.6); /* Farbe der Linie */
-  text-decoration-thickness: 2px; /* Dicke der Linie */
+  text-decoration-color: rgba(255, 255, 255, 0.6);
+  text-decoration-thickness: 2px;
 }
 
 .notizbar {
@@ -93,8 +95,6 @@
   border: none;
   outline: none;
   padding: 6px 0;
-  color: inherit;
-  background-color: transparent;
   text-transform: capitalize;
 }
 
